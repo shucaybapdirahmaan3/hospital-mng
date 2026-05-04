@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ibrahim Barre University | IT & CS Portfolio · Shucayb Cabdirahmaan</title>
+  <!-- Google Fonts: Inter & modern geometric -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      color: #eef2ff;
+      transition: background 0.4s ease;
+    }
+
+    /* animated mesh overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 40% 50%, rgba(56, 189, 248, 0.06), transparent 65%),
+                  repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 10px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* two-column fixed container - professional grid */
+    .two-column-layout {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+
+    /* glassmorphism card style (both columns) */
+    .glass-card {
+      background: rgba(18, 25, 45, 0.68);
+      backdrop-filter: blur(14px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 40px -14px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.05) inset;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* left side: image showcase with professional overlay */
+    .profile-visual {
+      background: linear-gradient(145deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55));
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .image-container {
+      width: 100%;
+      max-width: 280px;
+      margin: 1.5rem auto;
+      position: relative;
+    }
+
+    .avatar-frame {
+      background: linear-gradient(135deg, #3b82f6, #38bdf8);
+      padding: 5px;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+    }
+
+    .student-portrait {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 2rem;
+      display: block;
+      background: #0f172a;
+      transition: transform 0.3s ease;
+    }
+
+    .student-portrait:hover {
+      transform: scale(1.01);
+    }
+
+    /* decorative badge */
+    .cyber-badge-left {
+      background: rgba(6, 182, 212, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .quote-motto {
+      margin-top: 1.5rem;
+      font-style: italic;
+      font-size: 0.85rem;
+      border-left: 2px solid #3b82f6;
+      padding-left: 1rem;
+      text-align: left;
+      color: #cbd5e6;
+      max-width: 260px;
+    }
+
+    /* right side content pane */
+    .right-content {
+      padding: 2rem 2rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    /* header inside right column */
+    .right-header {
+      margin-bottom: 0.5rem;
+    }
+
+    .uni-badge-compact h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #ffffff, #b9e2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .uni-badge-compact p {
+      font-size: 0.75rem;
+      opacity: 0.75;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Q&A styling (modern) */
+    .qa-modern {
+      margin-bottom: 2rem;
+    }
+
+    .question-flex {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .q-icon-circle {
+      background: rgba(59, 130, 246, 0.2);
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #60a5fa;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+    }
+
+    .q-text-grad {
+      font-weight: 700;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #f0f9ff, #cbd5e6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .answer-block {
+      margin-left: 3rem;
+      padding: 0.8rem 1.2rem;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1.2rem;
+      border-left: 4px solid #3b82f6;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .highlight {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .cyber-badge-sm {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.2);
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-top: 0.6rem;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+    }
+
+    /* mission cards row compact */
+    .mission-row-compact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.2rem 0 0.8rem;
+    }
+
+    .stat-mini {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      flex: 1;
+      padding: 0.8rem 1rem;
+      border-radius: 1.2rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.2s;
+    }
+
+    .stat-mini i {
+      font-size: 1.4rem;
+      color: #38bdf8;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-mini h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .stat-mini p {
+      font-size: 0.7rem;
+      opacity: 0.85;
+    }
+
+    /* theme + phone row (right column top) */
+    .theme-phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.6rem;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.5rem 0.8rem;
+      border-radius: 80px;
+    }
+
+    .theme-palette {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.25rem 0.8rem;
+      border-radius: 60px;
+    }
+
+    .theme-palette span {
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    .color-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.7);
+      transition: 0.2s;
+    }
+
+    .phone-chip {
+      background: rgba(0,0,0,0.4);
+      border-radius: 2rem;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .divider-light {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      margin: 1.2rem 0;
+    }
+
+    .signature-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .student-name-grad {
+      font-weight: 800;
+      font-size: 1rem;
+      background: linear-gradient(120deg, #fff, #9cc3ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.3px;
+    }
+
+    .social-icons a {
+      color: #a0c4ff;
+      background: rgba(255,255,255,0.05);
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-left: 0.5rem;
+      transition: 0.2s;
+    }
+
+    /* responsiveness */
+    @media (max-width: 880px) {
+      .two-column-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      body {
+        padding: 1.2rem;
+      }
+      .profile-visual {
+        padding: 1.8rem;
+      }
+    }
+
+    /* image placeholder if needed (custom generated avatar) */
+    .gradient-bg-avatar {
+      background: linear-gradient(125deg, #1e293b, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="two-column-layout">
+  <!-- LEFT COLUMN: IMAGE + professional profile representation -->
+  <div class="glass-card profile-visual" id="leftColumnCard">
+    <div class="image-container">
+      <div class="avatar-frame">
+        <!-- modern tech avatar: professional illustration with IT vibe -->
+        <img class="student-portrait" 
+             src="./shucayb.png" 
+             alt="Shucayb Cabdirahmaan Siciid - IT Student"
+             style="background: #0f172a;">
+      </div>
+    </div>
+    <div class="cyber-badge-left">
+      <i class="fas fa-shield-alt"></i> Future Cybersecurity Architect
+    </div>
+    <div class="quote-motto">
+      <i class="fas fa-quote-left" style="opacity:0.6; margin-right:6px;"></i> Securing the digital frontier, one line of code at a time.
+    </div>
+    <div style="margin-top: auto; margin-bottom: 0.8rem; font-size: 0.7rem; opacity:0.5;">
+      <i class="fas fa-microchip"></i> Ethical Hacking · Defense in Depth
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: all text content, Q&A, mission, signature -->
+  <div class="glass-card right-content" id="rightCard">
+    <!-- theme + phone widget row -->
+    <div class="theme-phone-row">
+      <div class="theme-palette">
+        <span><i class="fas fa-palette"></i> Theme</span>
+        <div class="color-chip" style="background: #0f2b3d;" data-primary="#0f2b3d" data-accent-start="#1e3a5f" data-accent-end="#2c6e9e"></div>
+        <div class="color-chip" style="background: #2d2a4e;" data-primary="#2d2a4e" data-accent-start="#4c3b6e" data-accent-end="#8b5cf6"></div>
+        <div class="color-chip" style="background: #1a3a2e;" data-primary="#1a3a2e" data-accent-start="#2d6a4f" data-accent-end="#52b788"></div>
+        <div class="color-chip" style="background: #4a2c2f;" data-primary="#4a2c2f" data-accent-start="#9e2a2b" data-accent-end="#e09f3e"></div>
+      </div>
+      <div class="phone-chip" id="phoneWidgetRight">
+        <i class="fas fa-mobile-alt"></i> <span>+252 63 123 4567</span> <i class="fas fa-copy" style="margin-left: 6px;"></i>
+      </div>
+    </div>
+
+    <!-- university compact header -->
+    <div class="right-header">
+      <div class="uni-badge-compact">
+        <h2><i class="fas fa-university"></i> IBRAHIM BARRE UNIVERSITY</h2>
+        <p><i class="fas fa-map-marker-alt"></i> GAR_ADAG · SANAAG · SOMALILAND  |  <i class="fas fa-laptop-code"></i> Faculty of IT & CS</p>
+      </div>
+    </div>
+
+    <!-- QUESTION 1 -->
+    <div class="qa-modern">
+      <div class="question-flex">
+        <div class="q-icon-circle"><i class="fas fa-brain"></i></div>
+        <div class="q-text-grad">Why are you taking this faculty?</div>
+      </div>
+      <div class="answer-block">
+        <i class="fas fa-quote-left" style="opacity:0.5; margin-right:6px; font-size:0.75rem;"></i> 
+        I choose this faculty because it is my <span class="highlight">dream field</span>. I am deeply passionate about technology, innovation, and problem-solving. 
+        I want to gain profound knowledge, push the boundaries of IT, and contribute to real-world advancements that shape our digital future.
+      </div>
+    </div>
+
+    <!-- QUESTION 2 -->
+    <div class="qa-modern">
+      <div class="question-flex">
+        <div class="q-icon-circle"><i class="fas fa-chart-line"></i></div>
+        <div class="q-text-grad">Where do you want to reach in IT and CS?</div>
+      </div>
+      <div class="answer-block">
+        <i class="fas fa-quote-left" style="opacity:0.5; margin-right:6px; font-size:0.75rem;"></i> 
+        I want to reach a <span class="highlight">high level in IT and CS</span> by specializing in <strong class="highlight">cybersecurity</strong>. 
+        My goal is to become an expert in protecting data, securing critical systems, and architecting resilient digital infrastructures. 
+        Ultimately, I aspire to serve my country, my community, and beyond — defending digital sovereignty and fostering cyber resilience.
+        <div class="cyber-badge-sm"><i class="fas fa-lock"></i> Cybersecurity · Ethical Hacking · Risk Management</div>
+      </div>
+    </div>
+
+    <!-- mission cards (mini) -->
+    <div class="mission-row-compact">
+      <div class="stat-mini">
+        <i class="fas fa-shield-hog"></i>
+        <h4>Specialization</h4>
+        <p>Threat Detection, Cloud Security</p>
+      </div>
+      <div class="stat-mini">
+        <i class="fas fa-globe-africa"></i>
+        <h4>Community Impact</h4>
+        <p>Cyber awareness for Somaliland</p>
+      </div>
+      <div class="stat-mini">
+        <i class="fas fa-certificate"></i>
+        <h4>Future Vision</h4>
+        <p>CISSP, CEH & Cyber Defense Center</p>
+      </div>
+    </div>
+
+    <div class="divider-light"></div>
+
+    <!-- signature + socials -->
+    <div class="signature-row">
+      <div class="student-name-grad">
+        <i class="fas fa-signature"></i> SHUCAYB CABDIRAHMAAN SICIID
+      </div>
+      <div class="social-icons">
+        <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+    <div style="font-size: 0.65rem; text-align: right; margin-top: 0.8rem; opacity: 0.55;">
+      <i class="fas fa-code-branch"></i> Faculty of IT & Computer Science — Cohort 2026
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // apply theme across both columns & dynamic background
+    const bodyEl = document.body;
+    const leftCard = document.getElementById('leftColumnCard');
+    const rightCard = document.getElementById('rightColumnCard');
+    const colorChips = document.querySelectorAll('.color-chip');
+    const phoneWidget = document.getElementById('phoneWidgetRight');
+    
+    // also get dynamic elements that need accent
+    const answerBlocks = document.querySelectorAll('.answer-block');
+    const qIcons = document.querySelectorAll('.q-icon-circle');
+    const cyberBadges = document.querySelectorAll('.cyber-badge-sm, .cyber-badge-left');
+    const phoneChip = document.querySelector('.phone-chip');
+    const statMiniIcons = document.querySelectorAll('.stat-mini i');
+
+    function hexToRgba(hex, alpha) {
+      let r = 0, g = 0, b = 0;
+      if (hex.startsWith('#')) {
+        r = parseInt(hex.slice(1,3), 16);
+        g = parseInt(hex.slice(3,5), 16);
+        b = parseInt(hex.slice(5,7), 16);
+      } else return `rgba(18, 25, 45, ${alpha})`;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+    
+    function adjustBrightness(hex, percent) {
+      let r = parseInt(hex.slice(1,3), 16);
+      let g = parseInt(hex.slice(3,5), 16);
+      let b = parseInt(hex.slice(5,7), 16);
+      r = Math.min(255, Math.max(0, r + Math.floor(255 * percent)));
+      g = Math.min(255, Math.max(0, g + Math.floor(255 * percent)));
+      b = Math.min(255, Math.max(0, b + Math.floor(255 * percent)));
+      return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+    }
+    
+    function lightenColor(hex, percent) {
+      let r = parseInt(hex.slice(1,3), 16);
+      let g = parseInt(hex.slice(3,5), 16);
+      let b = parseInt(hex.slice(5,7), 16);
+      r = Math.min(255, r + Math.floor(255 * percent/100));
+      g = Math.min(255, g + Math.floor(255 * percent/100));
+      b = Math.min(255, b + Math.floor(255 * percent/100));
+      return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+    }
+
+    function updateThemeGlobally(primaryHex, accentStartHex, accentEndHex) {
+      // background radial gradient
+      bodyEl.style.background = `radial-gradient(circle at 10% 20%, ${adjustBrightness(primaryHex, -0.25)}, ${adjustBrightness(primaryHex, -0.55)})`;
+      // cards background update (glass with primary tone)
+      const primaryRgba = hexToRgba(primaryHex, 0.72);
+      if (leftCard) leftCard.style.background = primaryRgba;
+      if (rightCard) rightCard.style.background = primaryRgba;
+      // left card gradient border / frame
+      const avatarFrame = document.querySelector('.avatar-frame');
+      if (avatarFrame) avatarFrame.style.background = `linear-gradient(135deg, ${accentStartHex}, ${accentEndHex})`;
+      
+      // update question icons & answer borders
+      qIcons.forEach(icon => {
+        icon.style.borderColor = `${accentEndHex}80`;
+        icon.style.background = `${accentEndHex}20`;
+        icon.style.color = accentEndHex;
+      });
+      answerBlocks.forEach(ans => {
+        ans.style.borderLeftColor = accentEndHex;
+      });
+      // highlights color
+      const highlights = document.querySelectorAll('.highlight');
+      highlights.forEach(hl => {
+        hl.style.color = lightenColor(accentEndHex, 45);
+      });
+      // badges border
+      cyberBadges.forEach(badge => {
+        badge.style.borderColor = `${accentEndHex}80`;
+      });
+      if (phoneChip) phoneChip.style.borderColor = `${accentEndHex}60`;
+      // stat mini icons color
+      statMiniIcons.forEach(icon => {
+        icon.style.color = accentEndHex;
+      });
+      // optional left quote border
+      const quoteElem = document.querySelector('.quote-motto');
+      if(quoteElem) quoteElem.style.borderLeftColor = accentEndHex;
+    }
+
+    // attach event listeners to color chips
+    colorChips.forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        const primary = chip.getAttribute('data-primary');
+        const accentStart = chip.getAttribute('data-accent-start');
+        const accentEnd = chip.getAttribute('data-accent-end');
+        if (primary && accentStart && accentEnd) {
+          updateThemeGlobally(primary, accentStart, accentEnd);
+        }
+      });
+    });
+    
+    // phone widget interactive (copy)
+    if(phoneWidget) {
+      phoneWidget.addEventListener('click', () => {
+        const phoneNumber = "+252 63 123 4567";
+        navigator.clipboard.writeText(phoneNumber).then(() => {
+          const originalHTML = phoneWidget.innerHTML;
+          phoneWidget.innerHTML = `<i class="fas fa-check-circle"></i> <span>Copied!</span>`;
+          setTimeout(() => {
+            phoneWidget.innerHTML = originalHTML;
+          }, 1300);
+        }).catch(() => {});
+      });
+    }
+    
+    // set default theme: deep ocean / professional
+    updateThemeGlobally('#0f2b3d', '#1e3a5f', '#2c6e9e');
+    
+    // optional hover effects for stat-mini
+    const statCards = document.querySelectorAll('.stat-mini');
+    statCards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-3px)';
+        card.style.borderColor = 'rgba(59,130,246,0.5)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0px)';
+        card.style.borderColor = 'rgba(255,255,255,0.08)';
+      });
+    });
+    
+    // fix any image fallback: ensure avatar looks professional
+    const avatarImg = document.querySelector('.student-portrait');
+    if(avatarImg && !avatarImg.complete) {
+      avatarImg.onerror = () => {
+        avatarImg.src = "https://ui-avatars.com/api/?background=2563eb&color=fff&bold=true&size=280&name=S.C";
+      };
+    }
+  })();
+</script>
+</body>
+</html>
